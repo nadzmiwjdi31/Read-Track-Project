@@ -4,7 +4,9 @@ import type { Verification } from "./types";
 /** Lookups in two free public catalogues: Open Library (books) and Crossref (journal articles, papers, chapters). */
 
 async function getJson(url: string): Promise<unknown> {
-  const res = await fetch(url, { signal: AbortSignal.timeout(9000), headers: { accept: "application/json" } });
+  const ask = () => fetch(url, { signal: AbortSignal.timeout(9000), headers: { accept: "application/json" } });
+  // Open Library drops connections now and then; a second attempt usually succeeds.
+  const res = await ask().catch(ask);
   if (!res.ok) throw new Error(`${new URL(url).hostname} answered ${res.status}`);
   return res.json();
 }
