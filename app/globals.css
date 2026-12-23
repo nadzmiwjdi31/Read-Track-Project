@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/public-sans";
+
+@theme {
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", Georgia, serif;
+
+  --color-paper: #f5f5f2;
+  --color-sheet: #fdfdfb;
+  --color-rail: #ebebe6;
+  --color-ink: #23272e;
+  --color-ink-2: #4f5661;
+  --color-ink-3: #656c77;
+  --color-line: #dcdcd6;
+  --color-line-2: #bfc1bd;
+  --color-navy: #1d3150;
+  --color-navy-2: #2f4a73;
+  --color-wash: #e5e9f0;
+  /* Reserved for one meaning throughout: suggested by AI and not confirmed by the reader. */
+  --color-inferred: #7a5313;
+  --color-inferred-line: #bd9a5c;
+  --color-inferred-wash: #f7f1e4;
+  --color-bad: #97312c;
+  --color-bad-wash: #f7e9e7;
+  --color-good: #2f6146;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.86rem;
+  --text-base: 0.95rem;
+  --text-lg: 1.09rem;
+  --text-xl: 1.28rem;
+  --text-2xl: 1.6rem;
+  --text-3xl: 2.05rem;
+  --radius-md: 5px;
+  --radius-lg: 7px;
+}
+
+@layer base {
+  html { color-scheme: light; scrollbar-color: var(--color-line-2) transparent; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--text-base); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  ::selection { background: #c9d5e6; color: var(--color-ink); }
+  h1, h2, h3 { text-wrap: balance; }
+  h1, h2 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.012em; line-height: 1.2; }
+  h1 { font-size: var(--text-3xl); }
+  h2 { font-size: var(--text-xl); }
+  h3 { font-weight: 600; font-size: var(--text-base); }
+  :focus-visible { outline: 2px solid var(--color-navy-2); outline-offset: 2px; border-radius: 3px; }
+  button, summary, label[for], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  input, textarea { caret-color: var(--color-navy); }
+  ::placeholder { color: var(--color-ink-3); opacity: 1; }
+  time, table { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .field { @apply w-full rounded-md border border-line-2 bg-sheet px-3 py-2 text-base text-ink transition-colors hover:border-ink-3 focus:border-navy-2; }
+  select.field { @apply pr-8; }
+  .link { @apply text-navy underline decoration-line-2 underline-offset-[3px] transition-colors hover:decoration-navy; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md border px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors disabled:opacity-55; }
+  .btn-primary { @apply border-navy bg-navy text-white not-disabled:hover:bg-navy-2 not-disabled:hover:border-navy-2; }
+  .btn-plain { @apply border-line-2 bg-sheet text-ink not-disabled:hover:border-ink-3 not-disabled:hover:bg-rail; }
+  .btn-quiet { @apply border-transparent bg-transparent px-2 text-ink-2 not-disabled:hover:bg-rail not-disabled:hover:text-ink; }
+  .btn-danger { @apply border-bad bg-bad text-white; }
+  .quote { @apply font-serif text-lg leading-relaxed text-ink; }
+  /* Solid outline: recorded or confirmed. Dashed outline: inferred. Used the same way in lists, cards and the graph. */
+  .inferred { @apply rounded-lg border border-dashed border-inferred-line bg-sheet; }
+  .panel { @apply rounded-lg border border-line bg-sheet; }
+
+  .prose-ms { max-width: 70ch; }
+  .prose-ms > * + * { margin-top: 0.8em; }
+  .prose-ms h1, .prose-ms h2, .prose-ms h3 { margin-top: 1.5em; font-family: var(--font-serif); font-size: var(--text-xl); font-weight: 500; }
+  .prose-ms h3 { font-size: var(--text-lg); }
+  .prose-ms ul { list-style: disc; padding-left: 1.3em; }
+  .prose-ms ol { list-style: decimal; padding-left: 1.5em; }
+  .prose-ms li + li { margin-top: 0.3em; }
+  .prose-ms blockquote { font-family: var(--font-serif); padding-left: 1.2em; color: var(--color-ink-2); }
+  .prose-ms a { @apply text-navy underline decoration-line-2 underline-offset-[3px]; }
+  .prose-ms table { border-collapse: collapse; font-size: var(--text-sm); }
+  .prose-ms th, .prose-ms td { border: 1px solid var(--color-line); padding: 0.35em 0.7em; text-align: left; vertical-align: top; }
+  .prose-ms code { font-size: 0.9em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
